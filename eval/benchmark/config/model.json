@@ -1,0 +1,5 @@
+{
+ "agent_model": "claude-haiku-5-5",
+ "judge_model": "claude-haiku-5-5",
+ "note": "User decision 2026-12-02: cheaper model. The live BidGrid route uses claude-sonnet-5-5, so results measure BidGrid's prompt, tools and data on Haiku 5.5, not the production model."
+}

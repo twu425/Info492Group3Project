@@ -1,0 +1,1238 @@
+{
+ "fallback_district": 4,
+ "synthetic_districts": [
+  5,
+  6,
+  9,
+  10
+ ],
+ "synthetic_hash": "sha256(rfi_id) mod len(synthetic_districts)",
+ "districts": {
+  "1": {
+   "lat": 40.50309,
+   "lng": -123.76941,
+   "n_contracts": 17
+  },
+  "2": {
+   "lat": 40.60207,
+   "lng": -122.38198,
+   "n_contracts": 14
+  },
+  "3": {
+   "lat": 38.83619,
+   "lng": -120.95866,
+   "n_contracts": 28
+  },
+  "4": {
+   "lat": 37.89323,
+   "lng": -122.27051,
+   "n_contracts": 32
+  },
+  "5": {
+   "lat": 35.52641,
+   "lng": -120.82792,
+   "n_contracts": 16
+  },
+  "6": {
+   "lat": 36.08802,
+   "lng": -119.40202,
+   "n_contracts": 23
+  },
+  "7": {
+   "lat": 34.23929,
+   "lng": -118.33815,
+   "n_contracts": 24
+  },
+  "8": {
+   "lat": 34.06955,
+   "lng": -117.20341,
+   "n_contracts": 26
+  },
+  "9": {
+   "lat": 37.96294,
+   "lng": -119.12493,
+   "n_contracts": 5
+  },
+  "10": {
+   "lat": 37.98832,
+   "lng": -120.63028,
+   "n_contracts": 19
+  },
+  "11": {
+   "lat": 33.10417,
+   "lng": -117.08016,
+   "n_contracts": 13
+  },
+  "12": {
+   "lat": 33.722,
+   "lng": -117.86459,
+   "n_contracts": 11
+  }
+ },
+ "counties": {
+  "ALA": {
+   "lat": 37.73482,
+   "lng": -121.95691,
+   "n_contracts": 4
+  },
+  "ALP": {
+   "lat": 38.72956,
+   "lng": -119.92863,
+   "n_contracts": 2
+  },
+  "AMA": {
+   "lat": 38.43321,
+   "lng": -120.65637,
+   "n_contracts": 2
+  },
+  "BUT": {
+   "lat": 39.60332,
+   "lng": -121.53039,
+   "n_contracts": 2
+  },
+  "CAL": {
+   "lat": 38.13505,
+   "lng": -120.45597,
+   "n_contracts": 3
+  },
+  "CC": {
+   "lat": 37.91815,
+   "lng": -122.34381,
+   "n_contracts": 3
+  },
+  "DN": {
+   "lat": 41.8042,
+   "lng": -124.14408,
+   "n_contracts": 1
+  },
+  "ED": {
+   "lat": 38.79104,
+   "lng": -120.87477,
+   "n_contracts": 8
+  },
+  "FRE": {
+   "lat": 36.73479,
+   "lng": -120.18503,
+   "n_contracts": 5
+  },
+  "GLE": {
+   "lat": 39.46415,
+   "lng": -121.92978,
+   "n_contracts": 1
+  },
+  "HUM": {
+   "lat": 40.91545,
+   "lng": -123.94169,
+   "n_contracts": 9
+  },
+  "IMP": {
+   "lat": 33.11304,
+   "lng": -115.33589,
+   "n_contracts": 2
+  },
+  "INY": {
+   "lat": 36.65716,
+   "lng": -118.15199,
+   "n_contracts": 2
+  },
+  "KER": {
+   "lat": 35.33805,
+   "lng": -119.14871,
+   "n_contracts": 8
+  },
+  "KIN": {
+   "lat": 36.03829,
+   "lng": -119.9416,
+   "n_contracts": 2
+  },
+  "LA": {
+   "lat": 34.19567,
+   "lng": -118.24774,
+   "n_contracts": 20
+  },
+  "LAK": {
+   "lat": 38.94,
+   "lng": -122.73792,
+   "n_contracts": 3
+  },
+  "LAS": {
+   "lat": 40.60363,
+   "lng": -120.64464,
+   "n_contracts": 1
+  },
+  "MAD": {
+   "lat": 37.08356,
+   "lng": -120.0497,
+   "n_contracts": 3
+  },
+  "MEN": {
+   "lat": 39.42333,
+   "lng": -123.56052,
+   "n_contracts": 4
+  },
+  "MER": {
+   "lat": 37.23102,
+   "lng": -120.82183,
+   "n_contracts": 4
+  },
+  "MNO": {
+   "lat": 38.30131,
+   "lng": -119.21461,
+   "n_contracts": 3
+  },
+  "MON": {
+   "lat": 36.17696,
+   "lng": -121.57873,
+   "n_contracts": 4
+  },
+  "MPA": {
+   "lat": 37.45329,
+   "lng": -119.76708,
+   "n_contracts": 1
+  },
+  "MRN": {
+   "lat": 37.98246,
+   "lng": -122.51359,
+   "n_contracts": 7
+  },
+  "NAP": {
+   "lat": 38.46725,
+   "lng": -122.27542,
+   "n_contracts": 3
+  },
+  "NEV": {
+   "lat": 39.18138,
+   "lng": -120.99525,
+   "n_contracts": 1
+  },
+  "ORA": {
+   "lat": 33.722,
+   "lng": -117.86459,
+   "n_contracts": 11
+  },
+  "PLA": {
+   "lat": 39.09116,
+   "lng": -120.91146,
+   "n_contracts": 4
+  },
+  "PLU": {
+   "lat": 39.91939,
+   "lng": -121.32832,
+   "n_contracts": 1
+  },
+  "RIV": {
+   "lat": 33.7766,
+   "lng": -117.24021,
+   "n_contracts": 11
+  },
+  "SAC": {
+   "lat": 38.47999,
+   "lng": -121.45786,
+   "n_contracts": 5
+  },
+  "SB": {
+   "lat": 34.57942,
+   "lng": -120.05709,
+   "n_contracts": 5
+  },
+  "SBD": {
+   "lat": 34.16338,
+   "lng": -117.20076,
+   "n_contracts": 15
+  },
+  "SBT": {
+   "lat": 36.85185,
+   "lng": -121.39126,
+   "n_contracts": 1
+  },
+  "SCL": {
+   "lat": 37.30318,
+   "lng": -121.82482,
+   "n_contracts": 5
+  },
+  "SCR": {
+   "lat": 36.98553,
+   "lng": -122.03261,
+   "n_contracts": 2
+  },
+  "SD": {
+   "lat": 33.04009,
+   "lng": -117.11268,
+   "n_contracts": 11
+  },
+  "SF": {
+   "lat": 37.72975,
+   "lng": -122.45985,
+   "n_contracts": 2
+  },
+  "SHA": {
+   "lat": 40.60051,
+   "lng": -122.35172,
+   "n_contracts": 5
+  },
+  "SIE": {
+   "lat": 39.67634,
+   "lng": -120.26278,
+   "n_contracts": 3
+  },
+  "SIS": {
+   "lat": 41.62903,
+   "lng": -123.23912,
+   "n_contracts": 3
+  },
+  "SJ": {
+   "lat": 37.98832,
+   "lng": -121.27895,
+   "n_contracts": 3
+  },
+  "SLO": {
+   "lat": 35.4048,
+   "lng": -120.60163,
+   "n_contracts": 4
+  },
+  "SM": {
+   "lat": 37.56747,
+   "lng": -122.30251,
+   "n_contracts": 3
+  },
+  "SOL": {
+   "lat": 38.30944,
+   "lng": -122.0123,
+   "n_contracts": 4
+  },
+  "SON": {
+   "lat": 38.41785,
+   "lng": -122.84211,
+   "n_contracts": 1
+  },
+  "STA": {
+   "lat": 37.58243,
+   "lng": -121.09805,
+   "n_contracts": 3
+  },
+  "SUT": {
+   "lat": 38.81201,
+   "lng": -121.7154,
+   "n_contracts": 1
+  },
+  "TEH": {
+   "lat": 40.29144,
+   "lng": -122.18417,
+   "n_contracts": 1
+  },
+  "TRI": {
+   "lat": 40.47032,
+   "lng": -123.16813,
+   "n_contracts": 3
+  },
+  "TUL": {
+   "lat": 36.16682,
+   "lng": -119.28692,
+   "n_contracts": 5
+  },
+  "TUO": {
+   "lat": 38.07614,
+   "lng": -120.16862,
+   "n_contracts": 1
+  },
+  "VEN": {
+   "lat": 34.25181,
+   "lng": -119.16323,
+   "n_contracts": 4
+  },
+  "YOL": {
+   "lat": 38.78202,
+   "lng": -121.9829,
+   "n_contracts": 2
+  },
+  "YUB": {
+   "lat": 39.11282,
+   "lng": -121.56198,
+   "n_contracts": 1
+  }
+ },
+ "rows": {
+  "R-001": {
+   "lat": 36.08802,
+   "lng": -119.40202,
+   "pin_source": "district",
+   "pin_detail": "District 6"
+  },
+  "R-002": {
+   "lat": 36.08802,
+   "lng": -119.40202,
+   "pin_source": "district",
+   "pin_detail": "District 6"
+  },
+  "R-003": {
+   "lat": 37.98832,
+   "lng": -120.63028,
+   "pin_source": "district",
+   "pin_detail": "District 10"
+  },
+  "R-004": {
+   "lat": 37.98832,
+   "lng": -120.63028,
+   "pin_source": "district",
+   "pin_detail": "District 10"
+  },
+  "R-005": {
+   "lat": 37.98832,
+   "lng": -120.63028,
+   "pin_source": "district",
+   "pin_detail": "District 10"
+  },
+  "R-006": {
+   "lat": 37.98832,
+   "lng": -120.63028,
+   "pin_source": "district",
+   "pin_detail": "District 10"
+  },
+  "R-007": {
+   "lat": 37.98832,
+   "lng": -120.63028,
+   "pin_source": "district",
+   "pin_detail": "District 10"
+  },
+  "R-008": {
+   "lat": 37.98832,
+   "lng": -120.63028,
+   "pin_source": "district",
+   "pin_detail": "District 10"
+  },
+  "R-009": {
+   "lat": 37.98832,
+   "lng": -120.63028,
+   "pin_source": "district",
+   "pin_detail": "District 10"
+  },
+  "R-010": {
+   "lat": 37.98832,
+   "lng": -120.63028,
+   "pin_source": "district",
+   "pin_detail": "District 10"
+  },
+  "R-011": {
+   "lat": 37.98832,
+   "lng": -120.63028,
+   "pin_source": "district",
+   "pin_detail": "District 10"
+  },
+  "R-012": {
+   "lat": 37.56747,
+   "lng": -122.30251,
+   "pin_source": "county",
+   "pin_detail": "San Mateo County"
+  },
+  "R-013": {
+   "lat": 37.56747,
+   "lng": -122.30251,
+   "pin_source": "county",
+   "pin_detail": "San Mateo County"
+  },
+  "R-014": {
+   "lat": 37.56747,
+   "lng": -122.30251,
+   "pin_source": "county",
+   "pin_detail": "San Mateo County"
+  },
+  "R-015": {
+   "lat": 37.98832,
+   "lng": -120.63028,
+   "pin_source": "district",
+   "pin_detail": "District 10"
+  },
+  "R-016": {
+   "lat": 36.08802,
+   "lng": -119.40202,
+   "pin_source": "district",
+   "pin_detail": "District 6"
+  },
+  "R-017": {
+   "lat": 37.98832,
+   "lng": -120.63028,
+   "pin_source": "district",
+   "pin_detail": "District 10"
+  },
+  "R-018": {
+   "lat": 37.98832,
+   "lng": -120.63028,
+   "pin_source": "district",
+   "pin_detail": "District 10"
+  },
+  "R-019": {
+   "lat": 37.98832,
+   "lng": -120.63028,
+   "pin_source": "district",
+   "pin_detail": "District 10"
+  },
+  "R-020": {
+   "lat": 37.98832,
+   "lng": -120.63028,
+   "pin_source": "district",
+   "pin_detail": "District 10"
+  },
+  "R-021": {
+   "lat": 37.98832,
+   "lng": -120.63028,
+   "pin_source": "district",
+   "pin_detail": "District 10"
+  },
+  "R-022": {
+   "lat": 37.98832,
+   "lng": -120.63028,
+   "pin_source": "district",
+   "pin_detail": "District 10"
+  },
+  "R-023": {
+   "lat": 37.98832,
+   "lng": -120.63028,
+   "pin_source": "district",
+   "pin_detail": "District 10"
+  },
+  "R-024": {
+   "lat": 37.98832,
+   "lng": -120.63028,
+   "pin_source": "district",
+   "pin_detail": "District 10"
+  },
+  "R-025": {
+   "lat": 37.98832,
+   "lng": -120.63028,
+   "pin_source": "district",
+   "pin_detail": "District 10"
+  },
+  "R-026": {
+   "lat": 37.98832,
+   "lng": -120.63028,
+   "pin_source": "district",
+   "pin_detail": "District 10"
+  },
+  "R-027": {
+   "lat": 37.98832,
+   "lng": -120.63028,
+   "pin_source": "district",
+   "pin_detail": "District 10"
+  },
+  "R-028": {
+   "lat": 36.08802,
+   "lng": -119.40202,
+   "pin_source": "district",
+   "pin_detail": "District 6"
+  },
+  "R-029": {
+   "lat": 36.08802,
+   "lng": -119.40202,
+   "pin_source": "district",
+   "pin_detail": "District 6"
+  },
+  "R-030": {
+   "lat": 36.08802,
+   "lng": -119.40202,
+   "pin_source": "district",
+   "pin_detail": "District 6"
+  },
+  "R-031": {
+   "lat": 36.08802,
+   "lng": -119.40202,
+   "pin_source": "district",
+   "pin_detail": "District 6"
+  },
+  "R-032": {
+   "lat": 36.08802,
+   "lng": -119.40202,
+   "pin_source": "district",
+   "pin_detail": "District 6"
+  },
+  "R-033": {
+   "lat": 36.08802,
+   "lng": -119.40202,
+   "pin_source": "district",
+   "pin_detail": "District 6"
+  },
+  "R-034": {
+   "lat": 35.52641,
+   "lng": -120.82792,
+   "pin_source": "district",
+   "pin_detail": "District 5"
+  },
+  "R-035": {
+   "lat": 35.52641,
+   "lng": -120.82792,
+   "pin_source": "district",
+   "pin_detail": "District 5"
+  },
+  "R-036": {
+   "lat": 35.52641,
+   "lng": -120.82792,
+   "pin_source": "district",
+   "pin_detail": "District 5"
+  },
+  "R-037": {
+   "lat": 35.52641,
+   "lng": -120.82792,
+   "pin_source": "district",
+   "pin_detail": "District 5"
+  },
+  "R-038": {
+   "lat": 35.52641,
+   "lng": -120.82792,
+   "pin_source": "district",
+   "pin_detail": "District 5"
+  },
+  "R-039": {
+   "lat": 35.52641,
+   "lng": -120.82792,
+   "pin_source": "district",
+   "pin_detail": "District 5"
+  },
+  "R-040": {
+   "lat": 35.52641,
+   "lng": -120.82792,
+   "pin_source": "district",
+   "pin_detail": "District 5"
+  },
+  "R-041": {
+   "lat": 35.52641,
+   "lng": -120.82792,
+   "pin_source": "district",
+   "pin_detail": "District 5"
+  },
+  "R-042": {
+   "lat": 35.52641,
+   "lng": -120.82792,
+   "pin_source": "district",
+   "pin_detail": "District 5"
+  },
+  "R-043": {
+   "lat": 35.52641,
+   "lng": -120.82792,
+   "pin_source": "district",
+   "pin_detail": "District 5"
+  },
+  "R-044": {
+   "lat": 35.52641,
+   "lng": -120.82792,
+   "pin_source": "district",
+   "pin_detail": "District 5"
+  },
+  "R-045": {
+   "lat": 37.96294,
+   "lng": -119.12493,
+   "pin_source": "district",
+   "pin_detail": "District 9"
+  },
+  "R-046": {
+   "lat": 37.89323,
+   "lng": -122.27051,
+   "pin_source": "fallback",
+   "pin_detail": "District 4"
+  },
+  "R-047": {
+   "lat": 37.89323,
+   "lng": -122.27051,
+   "pin_source": "fallback",
+   "pin_detail": "District 4"
+  },
+  "R-048": {
+   "lat": 37.89323,
+   "lng": -122.27051,
+   "pin_source": "fallback",
+   "pin_detail": "District 4"
+  },
+  "R-049": {
+   "lat": 37.89323,
+   "lng": -122.27051,
+   "pin_source": "fallback",
+   "pin_detail": "District 4"
+  },
+  "R-050": {
+   "lat": 37.89323,
+   "lng": -122.27051,
+   "pin_source": "fallback",
+   "pin_detail": "District 4"
+  },
+  "S-001": {
+   "lat": 37.98832,
+   "lng": -120.63028,
+   "pin_source": "synthetic_district",
+   "pin_detail": "District 10"
+  },
+  "S-002": {
+   "lat": 37.98832,
+   "lng": -120.63028,
+   "pin_source": "synthetic_district",
+   "pin_detail": "District 10"
+  },
+  "S-003": {
+   "lat": 37.96294,
+   "lng": -119.12493,
+   "pin_source": "synthetic_district",
+   "pin_detail": "District 9"
+  },
+  "S-004": {
+   "lat": 37.96294,
+   "lng": -119.12493,
+   "pin_source": "synthetic_district",
+   "pin_detail": "District 9"
+  },
+  "S-005": {
+   "lat": 35.52641,
+   "lng": -120.82792,
+   "pin_source": "synthetic_district",
+   "pin_detail": "District 5"
+  },
+  "S-006": {
+   "lat": 36.08802,
+   "lng": -119.40202,
+   "pin_source": "synthetic_district",
+   "pin_detail": "District 6"
+  },
+  "S-007": {
+   "lat": 37.98832,
+   "lng": -120.63028,
+   "pin_source": "synthetic_district",
+   "pin_detail": "District 10"
+  },
+  "S-008": {
+   "lat": 35.52641,
+   "lng": -120.82792,
+   "pin_source": "synthetic_district",
+   "pin_detail": "District 5"
+  },
+  "S-009": {
+   "lat": 37.96294,
+   "lng": -119.12493,
+   "pin_source": "synthetic_district",
+   "pin_detail": "District 9"
+  },
+  "S-010": {
+   "lat": 37.96294,
+   "lng": -119.12493,
+   "pin_source": "synthetic_district",
+   "pin_detail": "District 9"
+  },
+  "S-011": {
+   "lat": 36.08802,
+   "lng": -119.40202,
+   "pin_source": "synthetic_district",
+   "pin_detail": "District 6"
+  },
+  "S-012": {
+   "lat": 35.52641,
+   "lng": -120.82792,
+   "pin_source": "synthetic_district",
+   "pin_detail": "District 5"
+  },
+  "S-013": {
+   "lat": 35.52641,
+   "lng": -120.82792,
+   "pin_source": "synthetic_district",
+   "pin_detail": "District 5"
+  },
+  "S-014": {
+   "lat": 37.96294,
+   "lng": -119.12493,
+   "pin_source": "synthetic_district",
+   "pin_detail": "District 9"
+  },
+  "S-015": {
+   "lat": 37.96294,
+   "lng": -119.12493,
+   "pin_source": "synthetic_district",
+   "pin_detail": "District 9"
+  },
+  "S-016": {
+   "lat": 36.08802,
+   "lng": -119.40202,
+   "pin_source": "synthetic_district",
+   "pin_detail": "District 6"
+  },
+  "S-017": {
+   "lat": 37.89323,
+   "lng": -122.27051,
+   "pin_source": "fallback",
+   "pin_detail": "District 4"
+  },
+  "S-018": {
+   "lat": 37.89323,
+   "lng": -122.27051,
+   "pin_source": "fallback",
+   "pin_detail": "District 4"
+  },
+  "S-019": {
+   "lat": 37.89323,
+   "lng": -122.27051,
+   "pin_source": "fallback",
+   "pin_detail": "District 4"
+  },
+  "S-020": {
+   "lat": 37.89323,
+   "lng": -122.27051,
+   "pin_source": "fallback",
+   "pin_detail": "District 4"
+  },
+  "S-021": {
+   "lat": 37.89323,
+   "lng": -122.27051,
+   "pin_source": "fallback",
+   "pin_detail": "District 4"
+  },
+  "S-022": {
+   "lat": 37.89323,
+   "lng": -122.27051,
+   "pin_source": "fallback",
+   "pin_detail": "District 4"
+  },
+  "S-023": {
+   "lat": 37.89323,
+   "lng": -122.27051,
+   "pin_source": "fallback",
+   "pin_detail": "District 4"
+  },
+  "S-024": {
+   "lat": 37.89323,
+   "lng": -122.27051,
+   "pin_source": "fallback",
+   "pin_detail": "District 4"
+  },
+  "S-025": {
+   "lat": 35.52641,
+   "lng": -120.82792,
+   "pin_source": "synthetic_district",
+   "pin_detail": "District 5"
+  },
+  "S-026": {
+   "lat": 37.98832,
+   "lng": -120.63028,
+   "pin_source": "synthetic_district",
+   "pin_detail": "District 10"
+  },
+  "S-027": {
+   "lat": 37.89323,
+   "lng": -122.27051,
+   "pin_source": "fallback",
+   "pin_detail": "District 4"
+  },
+  "S-028": {
+   "lat": 35.52641,
+   "lng": -120.82792,
+   "pin_source": "synthetic_district",
+   "pin_detail": "District 5"
+  },
+  "S-029": {
+   "lat": 37.96294,
+   "lng": -119.12493,
+   "pin_source": "synthetic_district",
+   "pin_detail": "District 9"
+  },
+  "S-030": {
+   "lat": 37.89323,
+   "lng": -122.27051,
+   "pin_source": "fallback",
+   "pin_detail": "District 4"
+  },
+  "S-031": {
+   "lat": 37.98832,
+   "lng": -120.63028,
+   "pin_source": "synthetic_district",
+   "pin_detail": "District 10"
+  },
+  "S-032": {
+   "lat": 37.98832,
+   "lng": -120.63028,
+   "pin_source": "synthetic_district",
+   "pin_detail": "District 10"
+  },
+  "S-033": {
+   "lat": 37.89323,
+   "lng": -122.27051,
+   "pin_source": "fallback",
+   "pin_detail": "District 4"
+  },
+  "S-034": {
+   "lat": 37.98832,
+   "lng": -120.63028,
+   "pin_source": "synthetic_district",
+   "pin_detail": "District 10"
+  },
+  "S-035": {
+   "lat": 37.89323,
+   "lng": -122.27051,
+   "pin_source": "fallback",
+   "pin_detail": "District 4"
+  },
+  "S-036": {
+   "lat": 37.98832,
+   "lng": -120.63028,
+   "pin_source": "synthetic_district",
+   "pin_detail": "District 10"
+  },
+  "S-037": {
+   "lat": 37.89323,
+   "lng": -122.27051,
+   "pin_source": "fallback",
+   "pin_detail": "District 4"
+  },
+  "S-038": {
+   "lat": 35.52641,
+   "lng": -120.82792,
+   "pin_source": "synthetic_district",
+   "pin_detail": "District 5"
+  },
+  "S-039": {
+   "lat": 37.89323,
+   "lng": -122.27051,
+   "pin_source": "fallback",
+   "pin_detail": "District 4"
+  },
+  "S-040": {
+   "lat": 36.08802,
+   "lng": -119.40202,
+   "pin_source": "synthetic_district",
+   "pin_detail": "District 6"
+  },
+  "S-041": {
+   "lat": 36.08802,
+   "lng": -119.40202,
+   "pin_source": "synthetic_district",
+   "pin_detail": "District 6"
+  },
+  "S-042": {
+   "lat": 37.89323,
+   "lng": -122.27051,
+   "pin_source": "fallback",
+   "pin_detail": "District 4"
+  },
+  "S-043": {
+   "lat": 35.52641,
+   "lng": -120.82792,
+   "pin_source": "synthetic_district",
+   "pin_detail": "District 5"
+  },
+  "S-044": {
+   "lat": 37.89323,
+   "lng": -122.27051,
+   "pin_source": "fallback",
+   "pin_detail": "District 4"
+  },
+  "S-045": {
+   "lat": 37.96294,
+   "lng": -119.12493,
+   "pin_source": "synthetic_district",
+   "pin_detail": "District 9"
+  },
+  "S-046": {
+   "lat": 37.96294,
+   "lng": -119.12493,
+   "pin_source": "synthetic_district",
+   "pin_detail": "District 9"
+  },
+  "S-047": {
+   "lat": 37.89323,
+   "lng": -122.27051,
+   "pin_source": "fallback",
+   "pin_detail": "District 4"
+  },
+  "S-048": {
+   "lat": 36.08802,
+   "lng": -119.40202,
+   "pin_source": "synthetic_district",
+   "pin_detail": "District 6"
+  },
+  "S-049": {
+   "lat": 37.89323,
+   "lng": -122.27051,
+   "pin_source": "fallback",
+   "pin_detail": "District 4"
+  },
+  "S-050": {
+   "lat": 37.98832,
+   "lng": -120.63028,
+   "pin_source": "synthetic_district",
+   "pin_detail": "District 10"
+  },
+  "R-051": {
+   "lat": 37.89323,
+   "lng": -122.27051,
+   "pin_source": "fallback",
+   "pin_detail": "District 4"
+  },
+  "R-052": {
+   "lat": 37.89323,
+   "lng": -122.27051,
+   "pin_source": "fallback",
+   "pin_detail": "District 4"
+  },
+  "R-053": {
+   "lat": 37.89323,
+   "lng": -122.27051,
+   "pin_source": "fallback",
+   "pin_detail": "District 4"
+  },
+  "R-054": {
+   "lat": 37.89323,
+   "lng": -122.27051,
+   "pin_source": "fallback",
+   "pin_detail": "District 4"
+  },
+  "R-055": {
+   "lat": 37.89323,
+   "lng": -122.27051,
+   "pin_source": "fallback",
+   "pin_detail": "District 4"
+  },
+  "R-056": {
+   "lat": 37.89323,
+   "lng": -122.27051,
+   "pin_source": "fallback",
+   "pin_detail": "District 4"
+  },
+  "R-057": {
+   "lat": 37.89323,
+   "lng": -122.27051,
+   "pin_source": "fallback",
+   "pin_detail": "District 4"
+  },
+  "R-058": {
+   "lat": 37.89323,
+   "lng": -122.27051,
+   "pin_source": "fallback",
+   "pin_detail": "District 4"
+  },
+  "R-059": {
+   "lat": 37.89323,
+   "lng": -122.27051,
+   "pin_source": "fallback",
+   "pin_detail": "District 4"
+  },
+  "R-060": {
+   "lat": 37.89323,
+   "lng": -122.27051,
+   "pin_source": "fallback",
+   "pin_detail": "District 4"
+  },
+  "R-061": {
+   "lat": 37.89323,
+   "lng": -122.27051,
+   "pin_source": "fallback",
+   "pin_detail": "District 4"
+  },
+  "R-062": {
+   "lat": 37.89323,
+   "lng": -122.27051,
+   "pin_source": "fallback",
+   "pin_detail": "District 4"
+  },
+  "R-063": {
+   "lat": 37.89323,
+   "lng": -122.27051,
+   "pin_source": "fallback",
+   "pin_detail": "District 4"
+  },
+  "R-064": {
+   "lat": 37.89323,
+   "lng": -122.27051,
+   "pin_source": "fallback",
+   "pin_detail": "District 4"
+  },
+  "R-065": {
+   "lat": 37.89323,
+   "lng": -122.27051,
+   "pin_source": "fallback",
+   "pin_detail": "District 4"
+  },
+  "R-066": {
+   "lat": 37.89323,
+   "lng": -122.27051,
+   "pin_source": "fallback",
+   "pin_detail": "District 4"
+  },
+  "R-067": {
+   "lat": 37.89323,
+   "lng": -122.27051,
+   "pin_source": "fallback",
+   "pin_detail": "District 4"
+  },
+  "R-068": {
+   "lat": 37.89323,
+   "lng": -122.27051,
+   "pin_source": "fallback",
+   "pin_detail": "District 4"
+  },
+  "R-069": {
+   "lat": 37.89323,
+   "lng": -122.27051,
+   "pin_source": "fallback",
+   "pin_detail": "District 4"
+  },
+  "R-070": {
+   "lat": 37.89323,
+   "lng": -122.27051,
+   "pin_source": "fallback",
+   "pin_detail": "District 4"
+  },
+  "R-071": {
+   "lat": 37.89323,
+   "lng": -122.27051,
+   "pin_source": "fallback",
+   "pin_detail": "District 4"
+  },
+  "R-072": {
+   "lat": 37.89323,
+   "lng": -122.27051,
+   "pin_source": "fallback",
+   "pin_detail": "District 4"
+  },
+  "T-001": {
+   "lat": 37.98832,
+   "lng": -120.63028,
+   "pin_source": "district",
+   "pin_detail": "District 10"
+  },
+  "T-002": {
+   "lat": 37.98832,
+   "lng": -120.63028,
+   "pin_source": "district",
+   "pin_detail": "District 10"
+  },
+  "T-003": {
+   "lat": 37.98832,
+   "lng": -120.63028,
+   "pin_source": "district",
+   "pin_detail": "District 10"
+  },
+  "T-004": {
+   "lat": 35.52641,
+   "lng": -120.82792,
+   "pin_source": "district",
+   "pin_detail": "District 5"
+  },
+  "T-005": {
+   "lat": 37.96294,
+   "lng": -119.12493,
+   "pin_source": "district",
+   "pin_detail": "District 9"
+  },
+  "T-006": {
+   "lat": 37.89323,
+   "lng": -122.27051,
+   "pin_source": "fallback",
+   "pin_detail": "District 4"
+  },
+  "T-007": {
+   "lat": 37.89323,
+   "lng": -122.27051,
+   "pin_source": "fallback",
+   "pin_detail": "District 4"
+  },
+  "T-008": {
+   "lat": 37.89323,
+   "lng": -122.27051,
+   "pin_source": "fallback",
+   "pin_detail": "District 4"
+  },
+  "T-009": {
+   "lat": 37.89323,
+   "lng": -122.27051,
+   "pin_source": "fallback",
+   "pin_detail": "District 4"
+  },
+  "S-051": {
+   "lat": 36.08802,
+   "lng": -119.40202,
+   "pin_source": "synthetic_district",
+   "pin_detail": "District 6"
+  },
+  "S-052": {
+   "lat": 37.89323,
+   "lng": -122.27051,
+   "pin_source": "fallback",
+   "pin_detail": "District 4"
+  },
+  "S-053": {
+   "lat": 37.89323,
+   "lng": -122.27051,
+   "pin_source": "fallback",
+   "pin_detail": "District 4"
+  },
+  "S-054": {
+   "lat": 37.89323,
+   "lng": -122.27051,
+   "pin_source": "fallback",
+   "pin_detail": "District 4"
+  },
+  "S-055": {
+   "lat": 37.98832,
+   "lng": -120.63028,
+   "pin_source": "synthetic_district",
+   "pin_detail": "District 10"
+  },
+  "S-056": {
+   "lat": 37.89323,
+   "lng": -122.27051,
+   "pin_source": "fallback",
+   "pin_detail": "District 4"
+  },
+  "S-057": {
+   "lat": 37.89323,
+   "lng": -122.27051,
+   "pin_source": "fallback",
+   "pin_detail": "District 4"
+  },
+  "S-058": {
+   "lat": 37.89323,
+   "lng": -122.27051,
+   "pin_source": "fallback",
+   "pin_detail": "District 4"
+  },
+  "S-059": {
+   "lat": 37.89323,
+   "lng": -122.27051,
+   "pin_source": "fallback",
+   "pin_detail": "District 4"
+  },
+  "S-060": {
+   "lat": 37.89323,
+   "lng": -122.27051,
+   "pin_source": "fallback",
+   "pin_detail": "District 4"
+  },
+  "S-061": {
+   "lat": 36.08802,
+   "lng": -119.40202,
+   "pin_source": "synthetic_district",
+   "pin_detail": "District 6"
+  },
+  "S-062": {
+   "lat": 37.89323,
+   "lng": -122.27051,
+   "pin_source": "fallback",
+   "pin_detail": "District 4"
+  },
+  "S-063": {
+   "lat": 37.89323,
+   "lng": -122.27051,
+   "pin_source": "fallback",
+   "pin_detail": "District 4"
+  },
+  "S-064": {
+   "lat": 37.89323,
+   "lng": -122.27051,
+   "pin_source": "fallback",
+   "pin_detail": "District 4"
+  },
+  "S-065": {
+   "lat": 37.89323,
+   "lng": -122.27051,
+   "pin_source": "fallback",
+   "pin_detail": "District 4"
+  },
+  "S-066": {
+   "lat": 36.08802,
+   "lng": -119.40202,
+   "pin_source": "synthetic_district",
+   "pin_detail": "District 6"
+  }
+ }
+}
