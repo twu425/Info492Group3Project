@@ -40,8 +40,8 @@ python eval/benchmark/src/freeze.py            # write results/frozen_config.txt
 python eval/benchmark/src/run.py --mode detect --condition full --split real
 python eval/benchmark/src/run.py --mode detect --condition llm_only --split real
 python eval/benchmark/src/run.py --mode detect --condition rules --split real
-python eval/benchmark/src/run.py --mode answer --condition full --split all
-python eval/benchmark/src/run.py --mode answer --condition llm_only --split all
+python eval/benchmark/src/run.py --mode detect --condition full --split real --runs 1 \
+    --model claude-sonnet-5-5 --label sonnet_spotcheck --ids R-005 R-008 R-010 R-020 R-045 R-050 R-052 R-059 R-061 R-066
 python eval/benchmark/src/score.py eval/benchmark/results/runs/<run_dir>
 python eval/benchmark/src/report.py
 ```
@@ -63,7 +63,7 @@ python eval/benchmark/src/report.py
 
 **`score.py`**
 - Writes `scored.csv` (one line per row per run), `summary.csv` (majority vote, mean and 2–1 splits per row) and `offtarget_flags.csv` (off-target flags on real rows) into the run directory.
-- In answer mode it calls the LLM judge and caches results in `judge_cache.jsonl`. `--no-judge` skips the judge.
+- Mode B (answer mode, with the LLM judge) is still in the code but was dropped from the benchmark for budget.
 
 **`report.py`**
 - Builds `results/report.md` from the newest scored run of each mode, condition and split.
@@ -71,6 +71,10 @@ python eval/benchmark/src/report.py
 
 **Tests**
 - `python -m pytest eval/benchmark/tests -q` runs the unit checks.
+
+## Budget
+
+`run.py` logs every paid run to `results/spend.jsonl` and refuses a run whose projected cost (with a 25% margin) would take the total over $4.
 
 ## Conditions
 

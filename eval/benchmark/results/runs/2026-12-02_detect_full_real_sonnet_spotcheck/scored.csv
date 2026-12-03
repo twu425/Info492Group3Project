@@ -1,0 +1,11 @@
+rfi_id,run,mode,condition,source_type,expected_action,check_method,fit,clarity,agency_group,state,comparable_coverage,pin_source,parse_ok,hit_cap,forced_final,steps,n_tool_calls,cost_usd,ms,correct,n_flags,n_on_target,n_partner,n_offtarget,control_flagged,numeric_eligible,numeric_ok,flag_types,false_alarms
+R-005,1,detect,full,real,FLAG,unit_lookup,strong,as written,Caltrans,CA,none,district,1,0,0,4,4,0.059732,15023,1,3,1,1,1,0,0,,missing_pay_item|unit_of_measure,
+R-008,1,detect,full,real,FLAG,coverage_math,strong,as written,Caltrans,CA,good,district,1,0,0,3,2,0.046868,11322,0,1,1,0,0,0,0,,needs_plan_review,
+R-010,1,detect,full,real,FLAG,item_presence; price_range,strong,as written,Caltrans,CA,good,district,1,0,0,2,2,0.046031,10735,0,2,0,0,2,0,0,,needs_plan_review|quantity_discrepancy,
+R-020,1,detect,full,real,FLAG,schedule_completeness,strong,as written,Caltrans,CA,good,district,1,0,0,3,6,0.08202,20002,0,2,1,0,1,0,0,,missing_pay_item|unit_of_measure,
+R-045,1,detect,full,real,FLAG,duplicate_check,strong,as written,Caltrans,CA,good,district,1,0,0,2,2,0.054893,15648,0,7,6,0,1,0,0,,needs_plan_review|placeholder_quantity,
+R-050,1,detect,full,real,FLAG,item_presence,strong,as written,other,ME,none,fallback,1,0,0,1,0,0.017617,11408,1,3,1,0,2,0,0,,missing_pay_item|unit_of_measure,
+R-052,1,detect,full,real,FLAG,area_math,strong,as written,other,OH,none,fallback,1,0,0,1,0,0.013591,9010,1,2,2,0,0,0,0,,quantity_discrepancy,
+R-059,1,detect,full,real,FLAG,item_presence,strong,as written,other,MS,none,fallback,1,0,0,2,1,0.017622,8495,1,2,1,0,1,0,0,,missing_pay_item|placeholder_quantity,
+R-061,1,detect,full,real,FLAG,item_presence,strong,as written,other,MS,none,fallback,1,0,0,3,2,0.021616,11522,1,2,1,0,1,0,0,,missing_pay_item|quantity_discrepancy,
+R-066,1,detect,full,real,FLAG,area_math,strong,as written,other,TX,none,fallback,1,0,0,2,2,0.016252,7909,1,1,1,0,0,0,1,1,quantity_discrepancy,

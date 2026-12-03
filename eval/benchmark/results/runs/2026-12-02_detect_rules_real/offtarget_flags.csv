@@ -1,0 +1,52 @@
+rfi_id,run,condition,item,flag_type,suggested_value,reason
+R-001,1,rules,Jointed plain concrete pavement,needs_plan_review,,No quantity is given for this item.
+R-010,1,rules,"Fence (wire mesh, galvanized posts, barbed wire, barb arms, rails)",needs_plan_review,,No quantity is given for this item.
+R-018,1,rules,Rock slope protection (1/4 ton),needs_plan_review,,No quantity is given for this item.
+R-033,1,rules,Roadway excavation,needs_plan_review,,No quantity is given for this item.
+R-033,1,rules,Jointed plain concrete pavement,needs_plan_review,,No quantity is given for this item.
+R-041,1,rules,Item 6 Automated Flagger Assistance Devices,needs_plan_review,,No quantity is given for this item.
+R-041,1,rules,Traffic control,needs_plan_review,,No quantity is given for this item.
+R-043,1,rules,Portable changeable message sign,needs_plan_review,,No quantity is given for this item.
+R-044,1,rules,Portable radar speed feedback sign,needs_plan_review,,No quantity is given for this item.
+R-047,1,rules,"Barricades, signs and traffic handling",quantity_vs_duration,3,1 MO is short for 60 working days (about 3 months).
+R-050,1,rules,Structure excavation,needs_plan_review,,No quantity is given for this item.
+R-050,1,rules,Bridge seals,needs_plan_review,,No quantity is given for this item.
+R-059,1,rules,Fence,needs_plan_review,,No quantity is given for this item.
+R-061,1,rules,Drainage pipe,needs_plan_review,,No quantity is given for this item.
+R-062,1,rules,Concrete traffic barrier,needs_plan_review,,No quantity is given for this item.
+R-069,1,rules,202-B Removal of Concrete Sidewalk,needs_plan_review,,No quantity is given for this item.
+R-069,1,rules,608-B Concrete Sidewalk with Reinforcement,needs_plan_review,,No quantity is given for this item.
+R-001,2,rules,Jointed plain concrete pavement,needs_plan_review,,No quantity is given for this item.
+R-010,2,rules,"Fence (wire mesh, galvanized posts, barbed wire, barb arms, rails)",needs_plan_review,,No quantity is given for this item.
+R-018,2,rules,Rock slope protection (1/4 ton),needs_plan_review,,No quantity is given for this item.
+R-033,2,rules,Roadway excavation,needs_plan_review,,No quantity is given for this item.
+R-033,2,rules,Jointed plain concrete pavement,needs_plan_review,,No quantity is given for this item.
+R-041,2,rules,Item 6 Automated Flagger Assistance Devices,needs_plan_review,,No quantity is given for this item.
+R-041,2,rules,Traffic control,needs_plan_review,,No quantity is given for this item.
+R-043,2,rules,Portable changeable message sign,needs_plan_review,,No quantity is given for this item.
+R-044,2,rules,Portable radar speed feedback sign,needs_plan_review,,No quantity is given for this item.
+R-047,2,rules,"Barricades, signs and traffic handling",quantity_vs_duration,3,1 MO is short for 60 working days (about 3 months).
+R-050,2,rules,Structure excavation,needs_plan_review,,No quantity is given for this item.
+R-050,2,rules,Bridge seals,needs_plan_review,,No quantity is given for this item.
+R-059,2,rules,Fence,needs_plan_review,,No quantity is given for this item.
+R-061,2,rules,Drainage pipe,needs_plan_review,,No quantity is given for this item.
+R-062,2,rules,Concrete traffic barrier,needs_plan_review,,No quantity is given for this item.
+R-069,2,rules,202-B Removal of Concrete Sidewalk,needs_plan_review,,No quantity is given for this item.
+R-069,2,rules,608-B Concrete Sidewalk with Reinforcement,needs_plan_review,,No quantity is given for this item.
+R-001,3,rules,Jointed plain concrete pavement,needs_plan_review,,No quantity is given for this item.
+R-010,3,rules,"Fence (wire mesh, galvanized posts, barbed wire, barb arms, rails)",needs_plan_review,,No quantity is given for this item.
+R-018,3,rules,Rock slope protection (1/4 ton),needs_plan_review,,No quantity is given for this item.
+R-033,3,rules,Roadway excavation,needs_plan_review,,No quantity is given for this item.
+R-033,3,rules,Jointed plain concrete pavement,needs_plan_review,,No quantity is given for this item.
+R-041,3,rules,Item 6 Automated Flagger Assistance Devices,needs_plan_review,,No quantity is given for this item.
+R-041,3,rules,Traffic control,needs_plan_review,,No quantity is given for this item.
+R-043,3,rules,Portable changeable message sign,needs_plan_review,,No quantity is given for this item.
+R-044,3,rules,Portable radar speed feedback sign,needs_plan_review,,No quantity is given for this item.
+R-047,3,rules,"Barricades, signs and traffic handling",quantity_vs_duration,3,1 MO is short for 60 working days (about 3 months).
+R-050,3,rules,Structure excavation,needs_plan_review,,No quantity is given for this item.
+R-050,3,rules,Bridge seals,needs_plan_review,,No quantity is given for this item.
+R-059,3,rules,Fence,needs_plan_review,,No quantity is given for this item.
+R-061,3,rules,Drainage pipe,needs_plan_review,,No quantity is given for this item.
+R-062,3,rules,Concrete traffic barrier,needs_plan_review,,No quantity is given for this item.
+R-069,3,rules,202-B Removal of Concrete Sidewalk,needs_plan_review,,No quantity is given for this item.
+R-069,3,rules,608-B Concrete Sidewalk with Reinforcement,needs_plan_review,,No quantity is given for this item.

@@ -1,0 +1,11 @@
+rfi_id,mode,condition,source_type,expected_action,check_method,fit,clarity,agency_group,state,comparable_coverage,pin_source,runs,correct_runs,correct_majority,correct_mean,split,cost_usd_mean,numeric_ok_mean,false_alarms_mean,offtarget_mean
+R-005,detect,full,real,FLAG,unit_lookup,strong,as written,Caltrans,CA,none,district,1,1,1,1.0,0,0.05973,,,1.0
+R-008,detect,full,real,FLAG,coverage_math,strong,as written,Caltrans,CA,good,district,1,0,0,0.0,0,0.04687,,,0.0
+R-010,detect,full,real,FLAG,item_presence; price_range,strong,as written,Caltrans,CA,good,district,1,0,0,0.0,0,0.04603,,,2.0
+R-020,detect,full,real,FLAG,schedule_completeness,strong,as written,Caltrans,CA,good,district,1,0,0,0.0,0,0.08202,,,1.0
+R-045,detect,full,real,FLAG,duplicate_check,strong,as written,Caltrans,CA,good,district,1,0,0,0.0,0,0.05489,,,1.0
+R-050,detect,full,real,FLAG,item_presence,strong,as written,other,ME,none,fallback,1,1,1,1.0,0,0.01762,,,2.0
+R-052,detect,full,real,FLAG,area_math,strong,as written,other,OH,none,fallback,1,1,1,1.0,0,0.01359,,,0.0
+R-059,detect,full,real,FLAG,item_presence,strong,as written,other,MS,none,fallback,1,1,1,1.0,0,0.01762,,,1.0
+R-061,detect,full,real,FLAG,item_presence,strong,as written,other,MS,none,fallback,1,1,1,1.0,0,0.02162,,,1.0
+R-066,detect,full,real,FLAG,area_math,strong,as written,other,TX,none,fallback,1,1,1,1.0,0,0.01625,1.0,,0.0

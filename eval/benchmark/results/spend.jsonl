@@ -4,3 +4,8 @@
 {"run": "2026-12-02_detect_llm_only_synthetic_tune2", "condition": "llm_only", "model": "claude-haiku-5-5", "jobs": 66, "cost_usd": 0.033254, "at": "2026-12-02T19:43:15"}
 {"run": "2026-12-02_detect_full_synthetic_tune3", "condition": "full", "model": "claude-haiku-5-5", "jobs": 66, "cost_usd": 0.1685, "at": "2026-12-02T19:45:41"}
 {"run": "2026-12-02_detect_llm_only_synthetic_tune3", "condition": "llm_only", "model": "claude-haiku-5-5", "jobs": 66, "cost_usd": 0.033872, "at": "2026-12-02T19:46:36"}
+{"run": "2026-12-02_detect_full_synthetic", "condition": "full", "model": "claude-haiku-5-5", "jobs": 198, "cost_usd": 0.473547, "at": "2026-12-02T19:51:20"}
+{"run": "2026-12-02_detect_llm_only_synthetic", "condition": "llm_only", "model": "claude-haiku-5-5", "jobs": 198, "cost_usd": 0.098896, "at": "2026-12-02T19:53:21"}
+{"run": "2026-12-02_detect_full_real", "condition": "full", "model": "claude-haiku-5-5", "jobs": 243, "cost_usd": 0.585256, "at": "2026-12-02T19:59:12"}
+{"run": "2026-12-02_detect_llm_only_real", "condition": "llm_only", "model": "claude-haiku-5-5", "jobs": 243, "cost_usd": 0.149406, "at": "2026-12-02T20:02:09"}
+{"run": "2026-12-02_detect_full_real_sonnet_spotcheck", "condition": "full", "model": "claude-sonnet-5-5", "jobs": 10, "cost_usd": 0.376242, "at": "2026-12-02T20:03:24"}

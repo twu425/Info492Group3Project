@@ -67,7 +67,7 @@ def main() -> None:
     import json
     mc = json.loads((CONFIG / "model.json").read_text())
     L = ["# BidGrid RFI benchmark report", "",
-         f"Agent model: `{mc['agent_model']}`; judge: `{mc['judge_model']}`. The live BidGrid route uses `claude-sonnet-5-5`,"
+         f"Agent model: `{mc['agent_model']}`. The live BidGrid route uses `claude-sonnet-5-5`,"
          " so these results measure BidGrid's prompt, tools and data on the benchmark model, not the production model.", ""]
     L += ["Runs used:", ""] + [f"- `{d.name}`" for d in sorted(runs.values())] + [""]
     if not runs:
@@ -228,6 +228,11 @@ def main() -> None:
     L += ["## 6. Off-target flags on real rows", "",
           f"{len(off)} off-target flags on real FLAG/PARTIAL/INFORM rows ({dict(Counter(o['condition'] for o in off))})."
           " Not counted as false alarms; listed in `results/offtarget_flags_real.csv` for hand review.", ""]
+
+    # observations written after the test run (hand notes)
+    obs = RESULTS / "observations.md"
+    if obs.exists():
+        L += ["## Observations", "", obs.read_text().strip(), ""]
 
     # 7. bugs after freeze
     fixes = RESULTS / "post_freeze_fixes.md"
