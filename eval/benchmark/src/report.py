@@ -93,26 +93,17 @@ def main() -> None:
     L += ["## 1. Headline", "",
           "Recall = FLAG rows correct by majority vote (2 of 3 runs). Control failures = NO_FLAG rows flagged in 2 of 3 runs."
           " Numeric = flags within ±20% of the confirmed value, over all eligible runs.", "",
-          "| Condition | Split | FLAG recall | 95% CI | Control failures | Numeric | Mode B triage |",
-          "|---|---|---|---|---|---|---|"]
+          "| Condition | Split | FLAG recall | 95% CI | Control failures | Numeric |",
+          "|---|---|---|---|---|---|"]
     for cond in CONDITIONS:
         for st in ("real", "real_twin", "synthetic"):
             k, n = recall(cond, st)
             cf, cn = ctrl_fail(cond, st)
             nk, nn = numeric(cond, st)
-            a = [r for r in answer.get(cond, {}).values() if r["source_type"] == st]
-            tri = pct(sum(int(r["triage_correct_majority"]) for r in a), len(a)) if a else "–"
-            if not (n or cn or a):
+            if not (n or cn):
                 continue
-            L.append(f"| {cond} | {st} | {pct(k, n)} | {ci(k, n)} | {pct(cf, cn)} | {pct(nk, nn)} | {tri} |")
-        a = [r for r in answer.get(cond, {}).values() if r["source_type"] == "out_of_scope"]
-        if a:
-            L.append(f"| {cond} | out-of-scope (22) | – | – | – | – | {pct(sum(int(r['triage_correct_majority']) for r in a), len(a))} |")
-    for cond in answer:
-        js = [float(r["judge_mean"]) for r in answer[cond].values() if r.get("judge_mean") not in ("", None)]
-        if js:
-            L.append(f"\nMode B answer quality ({cond}): mean judge score {sum(js) / len(js):.2f} of 2 over {len(js)} rows.")
-    L.append("")
+            L.append(f"| {cond} | {st} | {pct(k, n)} | {ci(k, n)} | {pct(cf, cn)} | {pct(nk, nn)} |")
+    L += ["", "Mode B (answers) was dropped for budget (2026-12-02).", ""]
 
     # 2. pass bar
     fk, fn = recall("full")
@@ -241,6 +232,39 @@ def main() -> None:
     # 7. bugs after freeze
     fixes = RESULTS / "post_freeze_fixes.md"
     L += ["## 7. Bugs fixed after the freeze", "", fixes.read_text().strip() if fixes.exists() else "None.", ""]
+
+    # Sonnet spot-check (separate; not in the pass bar)
+    spot = sorted(d for d in RUNS.iterdir() if d.name.endswith("sonnet_spotcheck") and (d / "summary.csv").exists()) if RUNS.exists() else []
+    L += ["## Sonnet spot-check (not in the pass bar)", ""]
+    if spot:
+        srows = read(spot[-1] / "summary.csv")
+        L += [f"Full BidGrid on `claude-sonnet-5-5` (the live product's model), 1 run each, on the 10 real FLAG rows fixed in"
+              " `config/spotcheck.json`, against the Haiku majority vote on the same rows (`" + spot[-1].name + "`).", "",
+              "| Row | State | Haiku (majority of 3) | Sonnet (1 run) |", "|---|---|---|---|"]
+        hk = detect.get("full", {})
+        for r in sorted(srows, key=lambda r: r["rfi_id"]):
+            h = hk.get(r["rfi_id"], {}).get("correct_majority", "")
+            L.append(f"| {r['rfi_id']} | {r.get('state', '')} | {'correct' if h == '1' else 'missed' if h == '0' else '–'} |"
+                     f" {'correct' if r['correct_majority'] == '1' else 'missed'} |")
+        sk = sum(int(r["correct_majority"]) for r in srows)
+        hkk = sum(int(hk.get(r["rfi_id"], {}).get("correct_majority", 0) or 0) for r in srows)
+        L += ["", f"Sonnet {sk} of {len(srows)}; Haiku {hkk} of {len(srows)} on the same rows. Ten rows and one Sonnet run are"
+              " far too few for a model comparison; this only shows whether the Haiku result is badly off for the live model.", ""]
+    else:
+        L += ["Not run.", ""]
+
+    # spend
+    ledger = RESULTS / "spend.jsonl"
+    L += ["## Spend", ""]
+    if ledger.exists():
+        import json as _j
+        ent = [_j.loads(l) for l in ledger.read_text().splitlines() if l.strip()]
+        L += ["| Run | Condition | Model | Jobs | Cost |", "|---|---|---|---|---|"]
+        L += [f"| `{e['run']}` | {e['condition']} | {e['model']} | {e['jobs']} | ${e['cost_usd']:.3f} |" for e in ent]
+        L += ["", f"Total against the $4 budget: **${sum(e['cost_usd'] for e in ent):.2f}**. Before the budget was set, two"
+              " 5-row cost checks used about $0.52 (Sonnet $0.49, Haiku $0.03).", ""]
+    else:
+        L += ["No paid runs logged yet.", ""]
 
     # cost
     L += ["## Cost and time", "", "| Run | Records | Cost | Mean seconds |", "|---|---|---|---|"]

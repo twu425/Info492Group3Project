@@ -79,6 +79,8 @@ interface Job {
   pin: { lat: number; lng: number }
   /** Contract-number tokens from the row (both Caltrans forms); resolved to DB EAs here. */
   excludeTokens: string[]
+  /** Optional model override (used only for the labeled Sonnet spot-check). */
+  model?: string
 }
 
 interface ToolCallLog {
@@ -217,6 +219,7 @@ async function runJob(job: Job) {
   const excludeEas = job.condition === 'full' ? resolveExclusions(job.excludeTokens) : []
   const toolCalls: ToolCallLog[] = []
   let system: string
+  let systemDynamic: string | null = null
   let filtered: { db: Database.Database; cleanup: () => void } | null = null
   let pinContext: string | null = null
 
@@ -225,7 +228,9 @@ async function runJob(job: Job) {
     pinContext = `Pin: ${job.pin.lat.toFixed(4)}, ${job.pin.lng.toFixed(4)} — in ${county.name} County (${county.code}), ${formatDistrict(county.district)}.${
       county.miles > 40 ? ` (Nearest project data is ~${Math.round(county.miles)} mi away, so comparables may be sparse.)` : ''
     }`
-    system = `${SYSTEM_PROMPT}\n\n${pinContext}\n\n${job.taskPrompt}`
+    // Stable part first (cached with the tool list); the per-row pin line goes after the cache breakpoint.
+    system = `${SYSTEM_PROMPT}\n\n${job.taskPrompt}`
+    systemDynamic = pinContext
   } else if (job.condition === 'llm_only') {
     system = `${llmOnlySystemPrompt()}\n\n${job.taskPrompt}`
   } else {
@@ -241,6 +246,13 @@ async function runJob(job: Job) {
     usage.cacheWriteTokens += u.inputTokenDetails?.cacheWriteTokens ?? 0
   }
 
+  const model = job.condition === 'raw' ? JUDGE_MODEL : (job.model ?? MODEL)
+  // Prompt caching is cost-only: the model sees the same text. Tools + stable system text are cached.
+  const instructions = [
+    { role: 'system' as const, content: system, providerOptions: { anthropic: { cacheControl: { type: 'ephemeral' as const } } } },
+    ...(systemDynamic ? [{ role: 'system' as const, content: systemDynamic }] : []),
+  ]
+
   try {
     let text = ''
     let steps = 0
@@ -251,8 +263,8 @@ async function runJob(job: Job) {
     if (job.condition === 'full') {
       filtered = filteredDb(excludeEas)
       const result = await generateText({
-        model: anthropic(MODEL),
-        system,
+        model: anthropic(model),
+        system: instructions,
         messages: prompt,
         stopWhen: isStepCount(STEP_CAP),
         tools: buildTools(job.pin, excludeEas, filtered.db),
@@ -270,8 +282,8 @@ async function runJob(job: Job) {
       if (!hasJson(text)) {
         forcedFinal = true
         const final = await generateText({
-          model: anthropic(MODEL),
-          system,
+          model: anthropic(model),
+          system: instructions,
           messages: [
             ...prompt,
             ...result.response.messages,
@@ -282,8 +294,7 @@ async function runJob(job: Job) {
         text = final.text
       }
     } else {
-      const model = job.condition === 'raw' ? JUDGE_MODEL : MODEL
-      const result = await generateText({ model: anthropic(model), ...(system ? { system } : {}), messages: prompt })
+      const result = await generateText({ model: anthropic(model), ...(system ? { system: instructions } : {}), messages: prompt })
       addUsage(result.usage)
       text = result.text
       steps = 1
@@ -293,7 +304,7 @@ async function runJob(job: Job) {
     return {
       key: job.key,
       ok: true,
-      model: job.condition === 'raw' ? JUDGE_MODEL : MODEL,
+      model,
       temperature: TEMPERATURE,
       condition: job.condition,
       text,

@@ -1,0 +1,17 @@
+{
+ "rule": "real FLAG rows; 5 California + 5 out-of-state, first by sha256('spotcheck:'+rfi_id)",
+ "model": "claude-sonnet-5-5",
+ "runs": 1,
+ "ids": [
+  "R-005",
+  "R-008",
+  "R-010",
+  "R-020",
+  "R-045",
+  "R-050",
+  "R-052",
+  "R-059",
+  "R-061",
+  "R-066"
+ ]
+}

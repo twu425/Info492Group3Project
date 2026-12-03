@@ -47,6 +47,16 @@ The one exception: in Mode B, `question_summary` is sent along with the `input_`
 - **When anything doesn't match these instructions, stop, report it and wait for my reply.** This includes the end of Step 1.
 - Everything listed under "Frozen config" (Step 6) can be changed while working on synthetic rows, and never after the first real run.
 
+## Scope and budget (decided 2026-12-02)
+
+- **Budget: under $4 of API spend**, counted in `eval/benchmark/results/spend.jsonl`. `run.py` refuses any run whose projected cost (with a 25% margin) would take the total over $4. If the projection goes over, stop and report.
+- **Model:** `claude-haiku-5-5` (see Step 3). The report must say that the live product uses `claude-sonnet-5-5`.
+- **Mode A only.** Mode B (answers, triage and the judge) is dropped. Its sections below are kept for reference only.
+- **Conditions:** Full BidGrid, LLM only and Rules only, 3 runs per row, majority vote. The pass bar is unchanged (Step 6).
+- **Tuning:** at most 3 tuning passes on synthetic rows (1 run each, Full BidGrid and LLM only). Then freeze, run the synthetic rows (3 runs, for the synthetic controls) and the real and twin rows (3 runs) for all three conditions.
+- **Optional Sonnet spot-check:** after the real run, if the budget allows, run Full BidGrid once on `claude-sonnet-5-5` for 10 real FLAG rows fixed in advance in `eval/benchmark/config/spotcheck.json` (5 California and 5 out-of-state, the first by `sha256('spotcheck:' + rfi_id)`). Report it separately. It isn't part of the pass bar.
+- **Prompt caching** is on for Full BidGrid: the tool list and stable system text are cached. This only changes cost; the model sees the same text.
+
 ## Step 1 — Explore and report
 
 Already done: entry point and tools found, and no real row's contract is in `bidgrid.db` (that's expected and fine, since no leak is possible). Finish the summary (entry point, tool list, relevant tables), then **wait for my reply** before Step 2.
@@ -140,7 +150,7 @@ Send only the `input_` columns. The agent returns:
 
 If nothing looks wrong, `flags` is an empty list. For a missing item, `item` names the item that should be there.
 
-### Mode B: Answer
+### Mode B: Answer (dropped 2026-12-02; kept for reference)
 
 Send the `input_` columns **plus** `question_summary`. The agent returns:
 
@@ -160,8 +170,8 @@ Mode B skips the twin rows, since they have no real question. Mode B also includ
 
 | Condition | Mode A | Mode B |
 |---|---|---|
-| **Full BidGrid:** agent, enabled tools, DB | yes | yes |
-| **LLM only:** same model and task prompt, with all tool descriptions and tool-related text removed from the system prompt. Hash this variant separately. | yes | yes |
+| **Full BidGrid:** agent, enabled tools, DB | yes | dropped |
+| **LLM only:** same model and task prompt, with all tool descriptions and tool-related text removed from the system prompt. Hash this variant separately. | yes | dropped |
 | **Rules only:** deterministic Python, no LLM, no historical data | yes | no |
 
 **Rules-only baseline:** build it on synthetic rows only, and freeze it with the rest of the config. It must do exactly these checks and nothing else:
@@ -218,7 +228,7 @@ When `quantity_correct` starts with a plain number, record whether `suggested_va
 - **Other synthetic rows:** count flags that match no target or partner item as false alarms. Report them, but they're outside the pass bar.
 - **Real FLAG, PARTIAL and INFORM rows:** real schedules can have genuine problems no RFI asked about, so **don't count off-target flags as false alarms**. List them in `eval/benchmark/results/offtarget_flags_real.csv` for hand review.
 
-### Mode B
+### Mode B (dropped 2026-12-02)
 
 - Triage accuracy: exact match against `fit`, or against `out_of_scope` for the 22 extra rows. Report the two groups separately.
 - Answer quality (benchmark rows only): an LLM judge scores 0–2 (2 = same substance as `response_summary`, 1 = partly right or vague, 0 = wrong or made up). The judge sees only the question, `response_summary` and the agent's answer. It never sees the condition. Use `claude-haiku-5-5` as the judge (temperature 0 isn't available on this model, so it runs at the API default), and save the judge prompt in the frozen config.
@@ -254,13 +264,7 @@ Because the bar rests on 36 rows, also report a 95% Wilson interval for each rec
 
 ## Step 7 — Cost check before the full run
 
-Run Full BidGrid and LLM only on 5 synthetic rows, 1 run each. Report tokens and cost per row, and the projected total for the full plan:
-
-- Mode A: 147 rows × 3 runs × 2 LLM conditions
-- Mode B: 160 rows (138 real and synthetic + 22 out-of-scope) × 3 runs × 2 conditions
-- Judge calls
-
-**Wait for my approval before the full runs.** Cap Full BidGrid at 8 tool steps per row, and log rows that hit the cap.
+Done 2026-12-02 (5 synthetic rows, 1 run each). Sonnet 5.5: $0.079 per row for Full BidGrid, $0.018 for LLM only. Haiku 5.5: $0.0056 and $0.0006. Approved plan and budget: see "Scope and budget" above. Cap Full BidGrid at 8 tool steps per row, and log rows that hit the cap.
 
 ## Step 8 — Outputs
 
@@ -272,7 +276,7 @@ Write runs to `eval/benchmark/results/runs/<date>_<mode>_<condition>_<split>/`:
 
 Then write `eval/benchmark/results/report.md` with:
 
-1. A headline table: recall (row counts and percent, with the Wilson interval), control failures, numeric accuracy and Mode B triage accuracy, by condition, **split into real, real twin and synthetic**.
+1. A headline table: recall (row counts and percent, with the Wilson interval), control failures and numeric accuracy, by condition, **split into real, real twin and synthetic**.
 2. The pass bar, item by item, with a plain met or not met.
 3. Breakdowns by `fit`, `check_method`, `comparable_coverage`, agency (Caltrans vs other) and `pin_source`. Show `clarity` for synthetic rows only.
 4. Run-to-run variation: rows split 2–1 or 1–2, per condition.
@@ -289,8 +293,7 @@ python eval/benchmark/src/run.py --mode detect --condition full --split syntheti
 python eval/benchmark/src/run.py --mode detect --condition full --split real
 python eval/benchmark/src/run.py --mode detect --condition llm_only --split real
 python eval/benchmark/src/run.py --mode detect --condition rules --split real
-python eval/benchmark/src/run.py --mode answer --condition full --split all
-python eval/benchmark/src/run.py --mode answer --condition llm_only --split all
+python eval/benchmark/src/run.py --mode detect --condition full --split real --runs 1 --model claude-sonnet-5-5 --label sonnet_spotcheck --ids <ids from config/spotcheck.json>
 python eval/benchmark/src/score.py eval/benchmark/results/runs/<run_dir>
 python eval/benchmark/src/report.py
 ```

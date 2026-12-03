@@ -1,0 +1,31 @@
+# BidGrid RFI benchmark frozen config, written 2026-12-02T19:46:54
+# Do not change any of these after the first real run (Step 6).
+
+[values]
+model = "claude-haiku-5-5"
+judge_model = "claude-haiku-5-5"
+temperature = "api-default"
+step_cap = 8
+db_path = "scraper/data/bidgrid.db"
+enabled_tools = ["queryBids", "computeQuantity", "searchBidders", "locatePostmiles", "searchSimilarProjects", "searchCatalog", "searchComparables"]
+disabled_tools = ["checkEstimate", "addLineItem", "updateLineItem", "removeLineItem", "updateProjectScope", "showSegment"]
+match_threshold = 80
+
+[sha256]
+abbreviations_json = 73353ce18ff1f5c13ad90a30fa0d07bc2c4df6bef5769e80067a9ca62733e39b
+enabled_tools_and_descriptions = e7dc3c599b982a3b64e3bbfa7764c65751690e7bb836063c312ec24bac2a6f61
+input_masking_and_case_id = d8cef30cd0bf7957197e6265634df17683f714031352d05cd880bfe60bc11f8d
+matching_rule = ef3d6374fa5164a7b02a35622937c96f91541bb31ab17d785ed32a1c2b7155eb
+model_json = c26d7847f2f34062edf9eb8fee19b4ca23eb6819a0034b927d8ad4a1787dd296
+model_temperature_stepcap_db = 201a0a4d2f8bfac7cd235fe0546b4a9670412cb9440f36821002ce1bf80f0a61
+pin_table_json = a18e7a12db275323249e9034a57a2830c6ef230d1d1d31aba3b1e968a152ef88
+pricing_json = d7306db3d4e051ecbefd3aa07952ab8b3c141584801a05c54c6a89313869fbeb
+prompt_answer = 492a32d1d21c6265fb0d8eb7f7c9719f039afa086a2088e3417b0617e9a4326e
+prompt_detect = d84554f4a0045fce3645441248012d353ee5228b129d1d664e04deb5a69a03c4
+prompt_judge = 0376eb06d0692ed506d39a2240a7a319f8615ade8ca51724705d37bbc9f9fc3a
+prompt_system_llm_only_template = e59eb1412c09c65919eb9a5aa595769f740ae679943ab9641a0d9244008a2a03
+rules_py = cac4bd3e4b9e6590e58e595967272a25af272d7166970a2e101720974d3373c0
+runner_ts = 7e5b1f5b21b813807101814e419e5b460d476a33661bcc5c2b0cfdbc88412d79
+system_prompt_full = acb53d199de100a426a76f4b3e7aac114bef0aaa55f12600fcd985843c5b91de
+system_prompt_llm_only = 43ad5e9dce709cbf1d575de1f82fb73a15dd3f50ad5c21346bb19c60594d8aec
+target_items_csv = 7c7fb0fbf72e93c739fc5a761de25d1797d41be66f6583a7630cf15a5534cdb3

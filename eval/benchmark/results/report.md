@@ -10,9 +10,11 @@ Runs used:
 
 Recall = FLAG rows correct by majority vote (2 of 3 runs). Control failures = NO_FLAG rows flagged in 2 of 3 runs. Numeric = flags within ±20% of the confirmed value, over all eligible runs.
 
-| Condition | Split | FLAG recall | 95% CI | Control failures | Numeric | Mode B triage |
-|---|---|---|---|---|---|---|
-| rules | synthetic | 22/44 (50%) | 36–64% | 0/12 (0%) | 42/105 (40%) | – |
+| Condition | Split | FLAG recall | 95% CI | Control failures | Numeric |
+|---|---|---|---|---|---|
+| rules | synthetic | 22/44 (50%) | 36–64% | 0/12 (0%) | 42/105 (40%) |
+
+Mode B (answers) was dropped for budget (2026-12-02).
 
 ## 2. Pass bar
 
@@ -72,6 +74,14 @@ None, or no Full BidGrid real run yet.
 ## 7. Bugs fixed after the freeze
 
 None.
+
+## Sonnet spot-check (not in the pass bar)
+
+Not run.
+
+## Spend
+
+No paid runs logged yet.
 
 ## Cost and time
 

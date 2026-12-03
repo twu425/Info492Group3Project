@@ -23,6 +23,40 @@ from common import (CONFIG, PROMPTS_DIR, REPO, RUNNER, RUNS, agent_input, case_i
 from pins import load_pins, pin_for, build_tables
 
 PROMPTS = {"detect": PROMPTS_DIR / "detect.md", "answer": PROMPTS_DIR / "answer.md"}
+LEDGER = RUNS.parent / "spend.jsonl"   # every paid run, for the budget guard
+BUDGET_USD = 4.00                      # user cap (2026-12-02), counted from the ledger
+
+
+def ledger_total() -> float:
+    if not LEDGER.exists():
+        return 0.0
+    return sum(json.loads(l)["cost_usd"] for l in LEDGER.read_text().splitlines() if l.strip())
+
+
+def per_job_estimate(condition: str, model: str) -> float:
+    """Mean cost per job from the ledger for this condition+model, else the cost-check figures."""
+    rows = [json.loads(l) for l in LEDGER.read_text().splitlines()] if LEDGER.exists() else []
+    rows = [r for r in rows if r["condition"] == condition and r["model"] == model and r["jobs"]]
+    if rows:
+        return sum(r["cost_usd"] for r in rows) / sum(r["jobs"] for r in rows)
+    fallback = {("full", "claude-haiku-5-5"): 0.0056, ("llm_only", "claude-haiku-5-5"): 0.0006,
+                ("full", "claude-sonnet-5-5"): 0.079, ("llm_only", "claude-sonnet-5-5"): 0.018}
+    return fallback.get((condition, model), 0.08)
+
+
+def guard_budget(condition: str, model: str, jobs: int) -> None:
+    est = per_job_estimate(condition, model) * jobs * 1.25   # 25% margin: real rows can be longer
+    spent = ledger_total()
+    print(f"budget: spent ${spent:.2f} of ${BUDGET_USD:.2f}; this run ~${est:.2f} ({jobs} jobs)")
+    if spent + est > BUDGET_USD:
+        sys.exit(f"Refusing: projected total ${spent + est:.2f} would exceed the ${BUDGET_USD:.2f} budget.")
+
+
+def log_spend(name: str, condition: str, model: str, recs: list[dict]) -> None:
+    with open(LEDGER, "a") as f:
+        f.write(json.dumps({"run": name, "condition": condition, "model": model, "jobs": len(recs),
+                            "cost_usd": round(sum(r["cost_usd"] for r in recs), 6),
+                            "at": datetime.datetime.now().isoformat(timespec="seconds")}) + "\n")
 
 
 def select_cases(mode: str, split: str, ids: list[str] | None) -> list[dict]:
@@ -73,7 +107,8 @@ def run_dir(mode: str, condition: str, split: str, label: str | None) -> "os.Pat
     return d
 
 
-def run_llm(cases: list[dict], mode: str, condition: str, runs: int, concurrency: int) -> list[dict]:
+def run_llm(cases: list[dict], mode: str, condition: str, runs: int, concurrency: int,
+            model: str | None = None) -> list[dict]:
     task = PROMPTS[mode].read_text()
     jobs, meta = [], []
     for run in range(1, runs + 1):
@@ -82,7 +117,8 @@ def run_llm(cases: list[dict], mode: str, condition: str, runs: int, concurrency
             user = render_packet(c["packet"], cid, c["question"])
             key = f"{c['rfi_id']}#{run}"
             jobs.append({"key": key, "condition": condition, "taskPrompt": task, "userMessage": user,
-                         "pin": {"lat": c["pin"]["lat"], "lng": c["pin"]["lng"]}, "excludeTokens": c["exclude"]})
+                         "pin": {"lat": c["pin"]["lat"], "lng": c["pin"]["lng"]}, "excludeTokens": c["exclude"],
+                         **({"model": model} if model else {})})
             meta.append((c, run, cid, user))
     env = {**os.environ, "BENCH_CONCURRENCY": str(concurrency)}
     proc = subprocess.Popen(["npx", "tsx", RUNNER], cwd=REPO, env=env,
@@ -142,6 +178,7 @@ def main() -> None:
     ap.add_argument("--limit", type=int)
     ap.add_argument("--label")
     ap.add_argument("--concurrency", type=int, default=4)
+    ap.add_argument("--model", help="override the agent model (only with --label; e.g. the Sonnet spot-check)")
     ap.add_argument("--cost-check", action="store_true",
                     help="Step 7: 5 synthetic rows x 1 run, full and llm_only, then print the projected total")
     a = ap.parse_args()
@@ -152,6 +189,8 @@ def main() -> None:
         ap.error("--mode, --condition and --split are required (or --cost-check)")
     if a.condition == "rules" and a.mode != "detect":
         ap.error("rules baseline is Mode A (detect) only")
+    if a.model and not a.label:
+        ap.error("--model needs --label, so the run stays out of the main report")
 
     cases = select_cases(a.mode, a.split, a.ids)
     if a.limit:
@@ -163,9 +202,15 @@ def main() -> None:
             sys.exit(f"Refusing to run test-set rows: frozen config {'is missing' if bad == ['missing'] else 'changed: ' + ', '.join(bad)}."
                      " Run freeze.py once dev work on synthetic rows is done.")
 
+    model = a.model or json.loads((CONFIG / "model.json").read_text())["agent_model"]
+    if a.condition != "rules":
+        guard_budget(a.condition, model, len(cases) * a.runs)
     d = run_dir(a.mode, a.condition, a.split, a.label)
     print(f"{len(cases)} cases x {a.runs} runs -> {d}")
-    recs = run_rules(cases, a.runs) if a.condition == "rules" else run_llm(cases, a.mode, a.condition, a.runs, a.concurrency)
+    recs = run_rules(cases, a.runs) if a.condition == "rules" else run_llm(cases, a.mode, a.condition, a.runs,
+                                                                             a.concurrency, a.model)
+    if a.condition != "rules":
+        log_spend(d.name, a.condition, model, recs)
     with open(d / "raw.jsonl", "w") as f:
         for r in recs:
             f.write(json.dumps(r) + "\n")

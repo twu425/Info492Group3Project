@@ -50,3 +50,20 @@ The benchmark CSV is not edited. Issues are logged here.
 - All LLM conditions and the judge use `claude-haiku-5-5` for cost (`config/model.json`, part of the frozen config). The live BidGrid route uses `claude-sonnet-5-5`, so results measure BidGrid's prompt, tools and data on Haiku 5.5, not the production model.
 - Neither Haiku 5.5 nor Sonnet 5.5 accepts a non-default temperature, so the judge can't run at temperature 0 as Step 5 asked. It runs at the API default.
 - A cost check on Sonnet 5.5 (5 rows; $0.079 per row for Full BidGrid, $0.018 for LLM-only; ~$93 projected) was run before the switch. Its outputs are in `results/runs/2026-12-02_costcheck_sonnet55/`, which `report.py` ignores.
+
+## Tuning on synthetic rows (2026-12-02, 3 passes, 1 run each, Haiku 5.5)
+
+| Pass | Change | Full: FLAG recall / controls failed | LLM only |
+|---|---|---|---|
+| 1 | Prompts as first written | 36/44 / 6 of 12 | 35/44 / 3 of 12 |
+| 2 | Schedule is an excerpt; pin may be a default location (never flag it); follow the agency's unit conventions; narrower `needs_plan_review`; drop flags under 0.5 confidence | 33/44 / 1 of 12 | 36/44 / 0 of 12 |
+| 3 | `missing_pay_item` also covers work implied by a condition the plan facts describe; `quantity_vs_duration` defined for time-based items | 35/44 / 1 of 12 | 35/44 / 1 of 12 |
+
+- **Pass 1 control failures** came from four causes:
+  - flagging standard items as missing on excerpted schedules
+  - hedging `needs_plan_review` flags
+  - the fallback District 4 pin, which the agent flagged as "the pin is in California but the agency is Ohio"
+  - Caltrans unit conventions applied to an Ohio row
+- **Matching rule left unchanged** (threshold 80, no abbreviation expansion). Re-scoring the pass 1 outputs at thresholds 60–85, with and without abbreviations, changed at most 2 rows per condition and added more wrong-line matches.
+- **Known limitation:** synonyms that no string matcher catches score as misses for both LLM conditions alike. Examples: "Ledge removal at footings" for "Structural rock excavation", and "Traffic control for lane closures" for "Maintaining traffic". This lowers absolute recall but treats the conditions equally.
+- **Prompt caching** (tool list + stable system text) cut Full BidGrid from about $0.0056 to $0.0027 per row. The model sees the same text.
