@@ -12,16 +12,16 @@ const copy = {
   walkthroughHref: '/walkthrough',
 
   hero: {
-    eyebrow: 'For heavy civil estimators',
-    headline: 'Price public heavy civil work from real bids, not guesswork.',
+    eyebrow: 'For civil estimators and subcontractors',
+    headline: 'Catch Up To 66% of pre-bid RFIs Before They Start.',
     subhead:
-      'Describe your project and an agent finds comparable past Caltrans bid items nearby, then turns them into a bid item list you can check and edit.',
+      'Describe your project and an agent finds comparable past Caltrans bid items nearby, then turns them into a bid item list you can check, edit, and receive feedback on from subcontractors.',
   },
-
+  //We claim that an agent-assisted tool that retrieves comparable past bid items, adjusts them for location and site conditions, and presents them as editable price ranges, can measurably reduce estimate error on public heavy civil projects.
   thesis: {
-    eyebrow: "What we're testing",
+    eyebrow: "What is BidGrid?",
     quote:
-      'We claim that an agent-assisted tool that retrieves comparable past bid items, adjusts them for location and site conditions, and presents them as editable price ranges, can measurably reduce estimate error on public heavy civil projects.',
+      'BidGrid is an all-in-one tool to help civil Caltrans estimators through every step of the pricing process. ',
   },
 
   howItWorks: {
@@ -43,6 +43,18 @@ const copy = {
         title: 'Make the estimate yours',
         body: 'Use or decline each quoted price, edit quantities and unit prices against the P25–P75 market range, then export to CSV.',
       },
+    ],
+  },
+  performance: {
+    headline: 'More effective than a keyword search',
+    subhead:
+      'An estimation agent identifies more relevant work types, more accurate work types, and delivers more reliable pricing than manual searching alone.',
+    sampleNote: 'Based on a sample of 15 real Caltrans bids',
+    metrics: [
+      { before: '88%', after: '98%', label: 'Scope accuracy', detail: 'Of the work types identified, 98% were correct' },
+      { before: '57%', after: '73%', label: 'Scope coverage', detail: 'Percentage of work types identified of total relevant work types' },
+      { before: '140%', after: '48%', label: 'Total estimate error', detail: 'Average cumulative error across the entire project' },
+      { before: '61.5%', after: '46.5%', label: 'Item price error', detail: 'Average price error per item' },
     ],
   },
 
@@ -100,41 +112,87 @@ export function LandingPage() {
 
       <main className="mx-auto max-w-6xl px-4 text-center sm:px-6">
         {/* Hero: value proposition */}
-        <section className="py-16 sm:py-24">
-          <p className="eyebrow">{copy.hero.eyebrow}</p>
-          <h1 className="mx-auto mt-4 max-w-4xl text-4xl font-semibold tracking-tight text-balance sm:text-5xl">
-            {copy.hero.headline}
-          </h1>
-          <p className="mx-auto mt-6 max-w-3xl text-lg text-subtle-foreground">{copy.hero.subhead}</p>
-          <LoginButton className="mt-8" />
-          <WalkthroughLink className="mt-4" />
+        <section
+          className="relative mx-[-1rem] overflow-hidden border-b py-16 sm:mx-[-1.5rem] sm:py-24 lg:mx-[-2.5rem]"
+          style={{
+            backgroundImage:
+              "linear-gradient(rgba(11, 11, 12, 0.78), rgba(11, 11, 12, 0.88)), url('/landing-hero.png')",
+            backgroundSize: 'cover',
+            backgroundPosition: 'center',
+          }}
+        >
+          <div className="relative z-10 px-4 sm:px-6">
+            <p className="eyebrow text-[#d1d5db]">{copy.hero.eyebrow}</p>
+            <h1 className="mx-auto mt-4 max-w-4xl text-4xl font-semibold tracking-tight text-balance text-white sm:text-5xl">
+              {copy.hero.headline}
+            </h1>
+            <p className="mx-auto mt-6 max-w-3xl text-xl text-white/80 sm:text-2xl">{copy.hero.subhead}</p>
+            <LoginButton className="mt-8" />
+            <WalkthroughLink className="mt-4 text-white [&>a]:text-white [&>a]:font-semibold" />
+          </div>
         </section>
 
         {/* Thesis */}
-        <section className="border-t py-12">
+        {/* <section className="border-t py-12">
           <h2 className="eyebrow">{copy.thesis.eyebrow}</h2>
           <blockquote className="mx-auto mt-4 max-w-4xl text-lg sm:text-xl">
             {copy.thesis.quote}
           </blockquote>
-        </section>
+        </section> */}
+
+
 
         {/* How it works */}
         <section className="border-t py-12">
-          <h2 className="eyebrow">{copy.howItWorks.eyebrow}</h2>
+          <h2 className="text-2xl font-bold text-foreground sm:text-3xl">
+            {copy.howItWorks.eyebrow}
+          </h2>
           <ol className="mt-6 grid gap-8 sm:grid-cols-2 lg:grid-cols-4">
             {copy.howItWorks.steps.map((step, index) => (
               <li key={step.title}>
-                <p className="font-mono text-sm text-primary">{index + 1}</p>
-                <h3 className="mt-2 font-medium">{step.title}</h3>
-                <p className="mt-2 text-sm text-subtle-foreground">{step.body}</p>
+                <p className="font-mono text-2xl font-bold text-primary sm:text-3xl">{index + 1}</p>
+                <h3 className="mt-2 text-base font-medium sm:text-lg">{step.title}</h3>
+                <p className="mt-2 text-base leading-relaxed text-subtle-foreground">{step.body}</p>
               </li>
             ))}
           </ol>
         </section>
-
+        {/* Agent performance */}
+        <section className="mx-[-1rem] border-y border-[#26354f] bg-[#10182a] px-4 py-10 text-center sm:mx-[-1.5rem] sm:px-6 lg:mx-0 lg:rounded-lg lg:border">
+          <h2 className="text-2xl font-semibold tracking-tight sm:text-3xl">
+            {copy.performance.headline}
+          </h2>
+          <p className="mx-auto mt-4 max-w-4xl text-base text-[#b7c0d1] sm:text-lg">
+            {copy.performance.subhead}
+          </p>
+          <dl className="mt-8 grid grid-cols-1 gap-x-12 gap-y-8 sm:grid-cols-2">
+            {copy.performance.metrics.map((metric) => (
+              <div key={metric.label}>
+                <dd
+                  className={cn(
+                    'text-3xl font-semibold tracking-tight',
+                  )}
+                >
+                  <span className="text-[#b7c0d1]">{metric.before}</span>
+                  <span className="mx-2 text-[#b7c0d1]" aria-hidden="true">→</span>
+                  <span className={metric.label === 'Scope accuracy' ? 'text-[#20d6a3]' : undefined}>
+                    {metric.after}
+                  </span>
+                </dd>
+                <dt className="mt-5 text-lg font-semibold">{metric.label}</dt>
+                {metric.detail && (
+                  <p className="mt-2 text-base text-[#b7c0d1]">{metric.detail}</p>
+                )}
+              </div>
+            ))}
+          </dl>
+          <p className="mt-8 text-sm text-[#b7c0d1]">
+            {copy.performance.sampleNote}
+          </p>
+        </section>
         {/* Data figures */}
         <section className="border-t py-12">
-          <h2 className="eyebrow">{copy.data.eyebrow}</h2>
+          <h2 className="text-2xl font-bold text-foreground sm:text-3xl">{copy.data.eyebrow}</h2>
           <dl className="mt-6 grid grid-cols-2 gap-6 sm:grid-cols-4">
             {copy.data.figures.map((figure) => (
               <div key={figure.label} className="flex flex-col-reverse gap-1">
