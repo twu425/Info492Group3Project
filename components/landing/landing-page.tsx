@@ -45,6 +45,19 @@ const copy = {
       },
     ],
   },
+  relevantBids: {
+    headline: 'Easily find relevant bids based on multiple parameters',
+    blurb:
+      'Example results for a query of half a mile of concrete sidewalks. The AI agent automatically attempts to find the closest match in the line item to previous bids, based on distance, date, and quantity.',
+    cards: [
+      { ea: '10-1140504', match: '67%', date: '2026-02-25', distance: '13 mi', title: 'Asphalt, Traffic Control, ...', lowBid: '$837.5K' },
+      { ea: '09-374304', match: '66%', date: '2026-05-14', distance: '38 mi', title: 'Hot Mix Asphalt, Other, Reinforc...', lowBid: '$5.7M' },
+      { ea: '10-1K6204', match: '59%', date: '2026-07-16', distance: '69 mi', title: 'Hot Mix Asphalt, Minor Concrete,...', lowBid: '$1M' },
+      { ea: '10-1T3004', match: '57%', date: '2026-03-18', distance: '34 mi', title: 'Bridge Deck & Rehab, Sign...', lowBid: '$1.1M' },
+      { ea: '11-2B1804', match: '54%', date: '2026-08-06', distance: '81 mi', title: 'Drainage, Earthwork, Structures...', lowBid: '$3.2M' },
+      { ea: '07-312804', match: '51%', date: '2026-09-21', distance: '92 mi', title: 'Roadway Excavation, Paving...', lowBid: '$8.4M' },
+    ],
+  },
   performance: {
     headline: 'More effective than a keyword search*',
     subhead:
@@ -157,6 +170,42 @@ export function LandingPage() {
             ))}
           </ol>
         </section>
+
+        {/* Relevant bids */}
+        <section className="mx-[-1rem] border-t py-12 pb-16 text-left sm:mx-[-1.5rem] lg:mx-[-2.5rem]">
+          <h2 className="px-4 text-center text-2xl font-semibold tracking-tight sm:px-6 sm:text-3xl">
+            {copy.relevantBids.headline}
+          </h2>
+          <p className="mx-auto mt-3 max-w-3xl px-4 text-center text-base text-subtle-foreground sm:px-6">
+            {copy.relevantBids.blurb}
+          </p>
+          <div className="bidgrid-scroll mt-6 flex snap-x snap-mandatory gap-3 overflow-x-auto px-4 pb-3 sm:px-6">
+            {copy.relevantBids.cards.map((bid) => (
+              <article
+                key={bid.ea}
+                className="min-w-[260px] snap-start rounded-md border border-[#26354f] bg-[#141d30] p-4 sm:min-w-[300px]"
+              >
+                <div className="flex items-center justify-between">
+                  <h3 className="font-mono text-sm font-semibold text-foreground">{bid.ea}</h3>
+                  <span className="rounded-full bg-[#1d4ed8]/30 px-2 py-1 text-xs font-medium text-[#60a5fa]">
+                    {bid.match}
+                  </span>
+                </div>
+                <div className="mt-3 flex items-center gap-2 text-xs text-[#8ea0bd]">
+                  <span>{bid.date}</span>
+                  <span aria-hidden="true">·</span>
+                  <span>{bid.distance}</span>
+                </div>
+                <p className="mt-4 truncate text-sm text-[#b7c0d1]">{bid.title}</p>
+                <div className="mt-3 flex items-end justify-between border-t border-[#26354f] pt-3">
+                  <span className="text-xs text-[#8ea0bd]">Low bid</span>
+                  <span className="font-mono text-sm font-semibold text-foreground">{bid.lowBid}</span>
+                </div>
+              </article>
+            ))}
+          </div>
+        </section>
+
         {/* Agent performance */}
         <section className="mx-[-1rem] border-y border-[#26354f] bg-[#10182a] px-4 py-10 text-center sm:mx-[-1.5rem] sm:px-6 lg:mx-0 lg:rounded-lg lg:border">
           <h2 className="text-2xl font-semibold tracking-tight sm:text-3xl">
