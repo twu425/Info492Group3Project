@@ -15,12 +15,12 @@ The following wording is proposed for the launch materials and is limited to the
 
 ## Claims excluded from the launch
 
-- Guaranteed estimate accuracy or error-free RFI review.
-- Measured time or cost savings for estimators.
-- Better detection than the standalone LLM.
-- Readiness for autonomous use on live projects or full bid packages.
-
-The available evaluations do not support these statements. BidGrid is a decision-support prototype, not a replacement for professional judgment.
+- Statements that directly address pre-RFI's instead of the descriptions that result in pre-RFI's
+- Statements regarding construction RFI's, as our evaluations focus on pre-bid RFI's
+- Guaranteed estimate accuracy for RFI review (we stipulate that the results we found were based on a limited evaluation set).
+- Measured time or cost savings for estimators (time savings were not evaluated).
+- Better detection than the standalone LLM (because it's not true according to our data).
+- Readiness for autonomous use on live projects or full bid packages (our evaluations were done on a partially synthetic, partially real dataset).
 
 ## Evidence references
 
