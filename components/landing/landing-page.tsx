@@ -7,13 +7,13 @@ const copy = {
   brand: 'BidGrid',
   loginLabel: 'Log in',
   loginHref: '/login',
-  newToBidGrid: 'New to BidGrid?',
+  newToBidGrid: 'New to BidGrid? Login to jump into an interactive tutorial or',
   walkthroughLabel: 'Watch the walkthrough',
   walkthroughHref: '/walkthrough',
 
   hero: {
     eyebrow: 'For civil estimators and subcontractors',
-    headline: 'Catch Up To 66% of pre-bid RFIs Before They Start.',
+    headline: 'Catch Up to 66% of Problematic Bid Descriptions That Result in Pre-Bid RFIs',
     subhead:
       'Describe your project and an agent finds comparable past Caltrans bid items nearby, then turns them into a bid item list you can check, edit, and receive feedback on from subcontractors.',
   },
@@ -46,10 +46,10 @@ const copy = {
     ],
   },
   performance: {
-    headline: 'More effective than a keyword search',
+    headline: 'More effective than a keyword search*',
     subhead:
-      'An estimation agent identifies more relevant work types, more accurate work types, and delivers more reliable pricing than manual searching alone.',
-    sampleNote: 'Based on a sample of 15 real Caltrans bids',
+      'Our estimation agent identifies more relevant work types, more accurate work types, and delivers more reliable pricing than manual searching alone.',
+    sampleNote: '*Based on a sample of 15 real Caltrans bids, with estimates and scopes compared against the final bid result.',
     metrics: [
       { before: '88%', after: '98%', label: 'Scope accuracy', detail: 'Of the work types identified, 98% were correct' },
       { before: '57%', after: '73%', label: 'Scope coverage', detail: 'Percentage of work types identified of total relevant work types' },
@@ -175,7 +175,7 @@ export function LandingPage() {
                 >
                   <span className="text-[#b7c0d1]">{metric.before}</span>
                   <span className="mx-2 text-[#b7c0d1]" aria-hidden="true">→</span>
-                  <span className={metric.label === 'Scope accuracy' ? 'text-[#20d6a3]' : undefined}>
+                  <span className={metric.label === 'Total estimate error' ? 'text-[#20d6a3]' : undefined}>
                     {metric.after}
                   </span>
                 </dd>
