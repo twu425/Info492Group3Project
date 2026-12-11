@@ -48,7 +48,7 @@ export function DraftsMenu({ drafts, activeDraftId, onOpen }: DraftsMenuProps) {
         if (!next) setMode(null)
       }}
     >
-      <PopoverTrigger className={buttonVariants({ variant: 'outline', size: 'sm' })}>
+      <PopoverTrigger data-tour="drafts" className={buttonVariants({ variant: 'outline', size: 'sm' })}>
         <FileStack aria-hidden="true" />
         Drafts
         {drafts.length > 0 && (

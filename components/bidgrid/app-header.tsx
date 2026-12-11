@@ -23,12 +23,8 @@ export function AppHeader({ filtersOpen = false, onToggleFilters, actions, searc
           </span>
           <span className="text-[15px] font-semibold tracking-tight text-foreground">BidGrid</span>
         </Link>
-        <span aria-hidden="true" className="hidden h-4 w-px bg-border lg:block" />
-        <p className="hidden truncate text-sm text-subtle-foreground lg:block">
-          Caltrans contract cost explorer · 12 districts
-        </p>
       </div>
-      {search && <div className="flex min-w-0 flex-1 justify-end sm:justify-center">{search}</div>}
+      {search && <div className="flex min-w-0 flex-1 justify-start">{search}</div>}
       <div className="flex shrink-0 items-center gap-2">
         <RoleStatus />
         {actions}

@@ -289,7 +289,11 @@ export function BidItems({
   const rightShadow = !atRightEnd ? 'shadow-[-8px_0_12px_-8px_rgba(0,0,0,0.55)]' : ''
 
   return (
-    <section aria-labelledby="bid-items-heading" className="flex shrink-0 flex-col border-t bg-surface">
+    <section
+      aria-labelledby="bid-items-heading"
+      data-tour="bid-items"
+      className="flex shrink-0 flex-col border-t bg-surface"
+    >
       <header className="flex shrink-0 items-center justify-between gap-3 px-4 py-2">
         <div className="flex min-w-0 items-baseline gap-2">
           <h3 id="bid-items-heading" className="eyebrow">

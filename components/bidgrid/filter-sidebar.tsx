@@ -105,6 +105,7 @@ export function FilterSidebar({
       <aside
         id="filter-sidebar"
         aria-label="Filters"
+        data-tour="filters"
         className={cn(
           'absolute inset-y-0 left-0 z-20 flex w-[280px] flex-col overflow-hidden border-r bg-surface transition-transform duration-200 ease-out motion-reduce:transition-none md:bg-background',
           open ? 'translate-x-0' : '-translate-x-full',

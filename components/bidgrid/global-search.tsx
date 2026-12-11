@@ -101,6 +101,7 @@ export function GlobalSearch({ onOpenView }: GlobalSearchProps) {
     <>
       <button
         type="button"
+        data-tour="search"
         onClick={() => setOpen(true)}
         aria-label="Search families, items, contracts, and bidders"
         aria-keyshortcuts="Meta+K Control+K"

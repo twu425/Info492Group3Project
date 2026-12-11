@@ -514,10 +514,10 @@ export function BuildDrawer({
         entered && open ? 'translate-x-0' : 'translate-x-full pointer-events-none',
       )}
     >
-      <header className="relative flex shrink-0 flex-col gap-3 border-b px-4 py-3">
+      <header data-tour="estimate-header" className="relative flex shrink-0 flex-col gap-3 border-b px-4 py-3">
         <div className="flex items-start justify-between gap-4">
           <div className="flex min-w-0 flex-col gap-1">
-            <p className="eyebrow truncate">{savedDraft ? savedDraft.name : 'Build estimate'}</p>
+            <p className="eyebrow truncate">{savedDraft?.name ?? initialDraft?.name ?? 'Build estimate'}</p>
             <div className="flex flex-wrap items-center gap-x-2.5 gap-y-1">
               <h2 className="text-base font-semibold tracking-tight text-foreground">
                 {`${county.name} County · ${formatDistrict(county.district)}`}
@@ -559,7 +559,13 @@ export function BuildDrawer({
                 Save draft
               </Button>
             )}
-            <Button variant="ghost" size="icon-sm" onClick={() => requestClose(onClose)} aria-label="Close estimate">
+            <Button
+              variant="ghost"
+              size="icon-sm"
+              onClick={() => requestClose(onClose)}
+              aria-label="Close estimate"
+              data-tour="close-estimate"
+            >
               <X aria-hidden="true" />
             </Button>
           </div>

@@ -257,6 +257,7 @@ export function BuildChat({
           </p>
         )}
         <form
+          data-tour="estimate-chat"
           onSubmit={(e) => {
             e.preventDefault()
             submit(input)

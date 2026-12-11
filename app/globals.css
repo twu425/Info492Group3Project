@@ -1,6 +1,7 @@
 @import 'tailwindcss';
 @import 'tw-animate-css';
 @import 'shadcn/tailwind.css';
+@import 'shepherd.js/dist/css/shepherd.css';
 
 @custom-variant dark (&:is(.dark *));
 
@@ -504,4 +505,45 @@ g.click-flash circle:last-of-type {
   animation: bidgrid-spin 0.7s linear infinite;
   will-change: transform;
   transform: translateZ(0);
+}
+
+.shepherd-element.bidgrid-tour {
+  z-index: 10000;
+  max-width: min(360px, calc(100vw - 24px));
+}
+.shepherd-element.bidgrid-tour .shepherd-content {
+  overflow: hidden;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  background: var(--surface);
+  color: var(--foreground);
+  box-shadow: 0 12px 32px rgb(0 0 0 / 0.45);
+}
+.shepherd-element.bidgrid-tour .shepherd-text {
+  padding: 16px 16px 8px;
+  color: var(--subtle-foreground);
+  font-family: var(--font-sans);
+  font-size: 13px;
+  line-height: 1.6;
+}
+.shepherd-element.bidgrid-tour .shepherd-footer {
+  padding: 8px 16px 14px;
+}
+.shepherd-element.bidgrid-tour .shepherd-button {
+  border-radius: 6px;
+  background: var(--primary);
+  color: var(--primary-foreground);
+  font-family: var(--font-sans);
+  font-size: 12px;
+  font-weight: 600;
+}
+.shepherd-element.bidgrid-tour .shepherd-button:not(:disabled):hover {
+  background: color-mix(in srgb, var(--primary) 88%, white);
+}
+.shepherd-element.bidgrid-tour .shepherd-button-secondary {
+  background: transparent;
+  color: var(--subtle-foreground);
+}
+.shepherd-element.bidgrid-tour .shepherd-cancel-icon {
+  color: var(--muted-foreground);
 }

@@ -17,7 +17,7 @@ export function SimilarProjects({ projects, byScope, onHover, onOpen }: SimilarP
   const [open, setOpen] = useState(true)
 
   return (
-    <section aria-labelledby="similar-heading" className="shrink-0 border-b">
+    <section aria-labelledby="similar-heading" data-tour="similar-projects" className="shrink-0 border-b">
       <button
         type="button"
         onClick={() => setOpen((o) => !o)}
