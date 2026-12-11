@@ -91,6 +91,13 @@ The estimate assistant calls Anthropic's API. Set `ANTHROPIC_API_KEY` in a
 ANTHROPIC_API_KEY=your_key_here
 ```
 
+## Deploying on Vercel
+
+The Vercel project deploys the Next.js app as the public `app` service at `/`.
+The `scraper/` directory is a command-line data pipeline, not an HTTP service;
+its committed database and JSON output are consumed by the app at build/runtime.
+There are no inter-service bindings.
+
 ## Data & database
 
 The explorer runs on real California DOT bid data, scraped from Caltrans and stored
